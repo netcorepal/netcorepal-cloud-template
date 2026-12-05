@@ -9,7 +9,7 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design"/>
         <!--#if (UseMySql)-->
-        <!--#if (Framework == "net10.0")-->
+        <!--#if (Framework == "net10.0" || Framework == "net11.0")-->
         <PackageReference Include="Microting.EntityFrameworkCore.MySql"/>
         <PackageReference Include="Microting.EntityFrameworkCore.MySql.Json.Microsoft"/>
         <!--#else-->

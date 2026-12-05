@@ -7,7 +7,7 @@ set -euo pipefail
 run_tests=false
 
 # 组合矩阵
-frameworks=(net8.0 net9.0 net10.0)
+frameworks=(net8.0 net9.0 net10.0 net11.0)
 aspire_opts=(true)
 databases=(MySql SqlServer PostgreSQL Sqlite GaussDB DMDB MongoDB)
 messagequeues=(RabbitMQ Kafka RedisStreams NATS AzureServiceBus AmazonSQS)

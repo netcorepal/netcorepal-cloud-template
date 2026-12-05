@@ -15,11 +15,12 @@
 
 ## 前提条件
 
-1. 安装`.NET 10 SDK`（必需）。根据创建项目时选择的目标框架版本（`--Framework` 参数），您可能还需要安装对应的 SDK 版本：
+1. 安装`.NET 11 SDK`（必需）。根据创建项目时选择的目标框架版本（`--Framework` 参数），您可能还需要安装对应的 SDK 版本：
 
     - 使用 `--Framework net8.0` 时：需要安装 `.NET 8.0 SDK`
     - 使用 `--Framework net9.0` 时：需要安装 `.NET 9.0 SDK`
-    - 使用 `--Framework net10.0` 时：仅需 `.NET 10 SDK`（默认）
+    - 使用 `--Framework net10.0` 时：仅需 `.NET 10 SDK`
+    - 使用 `--Framework net11.0` 时：仅需 `.NET 11 SDK`（默认）
 
     SDK下载地址： <https://dot.net/download>
 
@@ -63,7 +64,7 @@ dotnet new install NetCorePal.Template
 dotnet new install NetCorePal.Template::<package-version>"
 
 # 例如
-dotnet new install NetCorePal.Template::3.4.0
+dotnet new install NetCorePal.Template::4.0.0
 ```
 
 安装Nightly版本
@@ -103,7 +104,7 @@ dotnet new list
 
 | 参数 | 短参数 | 说明 | 可选值 | 默认值 |
 |------|--------|------|--------|--------|
-| `--Framework` | `-F` | 目标 .NET 框架版本 | `net8.0`, `net9.0`, `net10.0` | `net10.0` |
+| `--Framework` | `-F` | 目标 .NET 框架版本 | `net8.0`, `net9.0`, `net10.0`, `net11.0` | `net11.0` |
 | `--Database` | `-D` | 数据库提供程序 | `MySql`, `SqlServer`, `PostgreSQL`, `Sqlite`, `GaussDB`, `DMDB`, `MongoDB` | `MySql` |
 | `--MessageQueue` | `-M` | 消息队列提供程序 | `RabbitMQ`, `Kafka`, `AzureServiceBus`, `AmazonSQS`, `NATS`, `RedisStreams`, `Pulsar` | `RabbitMQ` |
 | `--UseAspire` | `-U` | 启用 Aspire Dashboard 支持 | `true`, `false` | `false` |
@@ -113,7 +114,7 @@ dotnet new list
 #### 使用示例
 
 ```shell
-# 使用默认配置（.NET 10.0 + MySQL + RabbitMQ）
+# 使用默认配置（.NET 11.0 + MySQL + RabbitMQ）
 dotnet new netcorepal-web -n My.Project.Name
 
 # 使用 .NET 8.0 框架

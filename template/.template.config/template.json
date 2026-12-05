@@ -28,9 +28,13 @@
         {
           "choice": "net10.0",
           "description": "Target .NET 10.0"
+        },
+        {
+          "choice": "net11.0",
+          "description": "Target .NET 11.0"
         }
       ],
-      "defaultValue": "net10.0",
+      "defaultValue": "net11.0",
       "replaces": "NETCOREPAL_FRAMEWORK"
     },
     "Database": {
@@ -140,9 +144,13 @@
           {
             "condition": "(Framework == \"net10.0\")",
             "value": "10.0.100"
+          },
+          {
+            "condition": "(Framework == \"net11.0\")",
+            "value": "11.0.100"
           }
         ],
-        "defaultValue": "9.0.100"
+        "defaultValue": "11.0.100"
       },
       "replaces": "NETCOREPAL_SDK_VERSION"
     },
@@ -163,9 +171,13 @@
           {
             "condition": "(Framework == \"net10.0\")",
             "value": "10.0"
+          },
+          {
+            "condition": "(Framework == \"net11.0\")",
+            "value": "11.0"
           }
         ],
-        "defaultValue": "9.0"
+        "defaultValue": "11.0"
       },
       "replaces": "NETCOREPAL_DOCKER_FRAMEWORK"
     },
@@ -238,7 +250,7 @@
           "exclude": [ "*.slnx" ]
         },
         {
-          "condition": "(Framework == \"net9.0\" || Framework == \"net10.0\")",
+          "condition": "(Framework == \"net9.0\" || Framework == \"net10.0\" || Framework == \"net11.0\")",
           "exclude": [ "*.sln" ]
         },
         {
@@ -312,13 +324,13 @@
           }
         },
         {
-          "condition": "(Database == \"SqlServer\" && Framework == \"net10.0\" && UseAdmin)",
+          "condition": "(Database == \"SqlServer\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/SqlServer-net10.0-admin": "src/ABC.Template.Infrastructure/Migrations"
           }
         },
         {
-          "condition": "(Database == \"SqlServer\" && Framework == \"net10.0\" && !UseAdmin)",
+          "condition": "(Database == \"SqlServer\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && !UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/SqlServer-net10.0": "src/ABC.Template.Infrastructure/Migrations"
           }
@@ -340,11 +352,11 @@
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/SqlServer-net9.0-admin/**" ]
         },
         {
-          "condition": "(Database != \"SqlServer\" || Framework != \"net10.0\" || UseAdmin)",
+          "condition": "(Database != \"SqlServer\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/SqlServer-net10.0/**" ]
         },
         {
-          "condition": "(Database != \"SqlServer\" || Framework != \"net10.0\" || !UseAdmin)",
+          "condition": "(Database != \"SqlServer\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || !UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/SqlServer-net10.0-admin/**" ]
         },
 
@@ -374,13 +386,13 @@
           }
         },
         {
-          "condition": "(Database == \"MySql\" && Framework == \"net10.0\" && UseAdmin)",
+          "condition": "(Database == \"MySql\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/MySql-net10.0-admin": "src/ABC.Template.Infrastructure/Migrations"
           }
         },
         {
-          "condition": "(Database == \"MySql\" && Framework == \"net10.0\" && !UseAdmin)",
+          "condition": "(Database == \"MySql\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && !UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/MySql-net10.0": "src/ABC.Template.Infrastructure/Migrations"
           }
@@ -402,11 +414,11 @@
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/MySql-net9.0-admin/**" ]
         },
         {
-          "condition": "(Database != \"MySql\" || Framework != \"net10.0\" || UseAdmin)",
+          "condition": "(Database != \"MySql\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/MySql-net10.0/**" ]
         },
         {
-          "condition": "(Database != \"MySql\" || Framework != \"net10.0\" || !UseAdmin)",
+          "condition": "(Database != \"MySql\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || !UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/MySql-net10.0-admin/**" ]
         },
 
@@ -436,13 +448,13 @@
           }
         },
         {
-          "condition": "(Database == \"PostgreSQL\" && Framework == \"net10.0\" && UseAdmin)",
+          "condition": "(Database == \"PostgreSQL\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/PostgreSQL-net10.0-admin": "src/ABC.Template.Infrastructure/Migrations"
           }
         },
         {
-          "condition": "(Database == \"PostgreSQL\" && Framework == \"net10.0\" && !UseAdmin)",
+          "condition": "(Database == \"PostgreSQL\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && !UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/PostgreSQL-net10.0": "src/ABC.Template.Infrastructure/Migrations"
           }
@@ -464,11 +476,11 @@
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/PostgreSQL-net9.0-admin/**" ]
         },
         {
-          "condition": "(Database != \"PostgreSQL\" || Framework != \"net10.0\" || UseAdmin)",
+          "condition": "(Database != \"PostgreSQL\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/PostgreSQL-net10.0/**" ]
         },
         {
-          "condition": "(Database != \"PostgreSQL\" || Framework != \"net10.0\" || !UseAdmin)",
+          "condition": "(Database != \"PostgreSQL\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || !UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/PostgreSQL-net10.0-admin/**" ]
         },
 
@@ -498,13 +510,13 @@
           }
         },
         {
-          "condition": "(Database == \"Sqlite\" && Framework == \"net10.0\" && UseAdmin)",
+          "condition": "(Database == \"Sqlite\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/Sqlite-net10.0-admin": "src/ABC.Template.Infrastructure/Migrations"
           }
         },
         {
-          "condition": "(Database == \"Sqlite\" && Framework == \"net10.0\" && !UseAdmin)",
+          "condition": "(Database == \"Sqlite\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && !UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/Sqlite-net10.0": "src/ABC.Template.Infrastructure/Migrations"
           }
@@ -526,11 +538,11 @@
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/Sqlite-net9.0-admin/**" ]
         },
         {
-          "condition": "(Database != \"Sqlite\" || Framework != \"net10.0\" || UseAdmin)",
+          "condition": "(Database != \"Sqlite\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/Sqlite-net10.0/**" ]
         },
         {
-          "condition": "(Database != \"Sqlite\" || Framework != \"net10.0\" || !UseAdmin)",
+          "condition": "(Database != \"Sqlite\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || !UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/Sqlite-net10.0-admin/**" ]
         },
 
@@ -560,13 +572,13 @@
           }
         },
         {
-          "condition": "(Database == \"GaussDB\" && Framework == \"net10.0\" && UseAdmin)",
+          "condition": "(Database == \"GaussDB\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/GaussDB-net10.0-admin": "src/ABC.Template.Infrastructure/Migrations"
           }
         },
         {
-          "condition": "(Database == \"GaussDB\" && Framework == \"net10.0\" && !UseAdmin)",
+          "condition": "(Database == \"GaussDB\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && !UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/GaussDB-net10.0": "src/ABC.Template.Infrastructure/Migrations"
           }
@@ -588,11 +600,11 @@
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/GaussDB-net9.0-admin/**" ]
         },
         {
-          "condition": "(Database != \"GaussDB\" || Framework != \"net10.0\" || UseAdmin)",
+          "condition": "(Database != \"GaussDB\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/GaussDB-net10.0/**" ]
         },
         {
-          "condition": "(Database != \"GaussDB\" || Framework != \"net10.0\" || !UseAdmin)",
+          "condition": "(Database != \"GaussDB\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || !UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/GaussDB-net10.0-admin/**" ]
         },
 
@@ -622,13 +634,13 @@
           }
         },
         {
-          "condition": "(Database == \"DMDB\" && Framework == \"net10.0\" && UseAdmin)",
+          "condition": "(Database == \"DMDB\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/DMDB-net10.0-admin": "src/ABC.Template.Infrastructure/Migrations"
           }
         },
         {
-          "condition": "(Database == \"DMDB\" && Framework == \"net10.0\" && !UseAdmin)",
+          "condition": "(Database == \"DMDB\" && (Framework == \"net10.0\" || Framework == \"net11.0\") && !UseAdmin)",
           "rename": {
             "src/ABC.Template.Infrastructure/MigrationsAll/DMDB-net10.0": "src/ABC.Template.Infrastructure/Migrations"
           }
@@ -650,11 +662,11 @@
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/DMDB-net9.0-admin/**" ]
         },
         {
-          "condition": "(Database != \"DMDB\" || Framework != \"net10.0\" || UseAdmin)",
+          "condition": "(Database != \"DMDB\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/DMDB-net10.0/**" ]
         },
         {
-          "condition": "(Database != \"DMDB\" || Framework != \"net10.0\" || !UseAdmin)",
+          "condition": "(Database != \"DMDB\" || (Framework != \"net10.0\" && Framework != \"net11.0\") || !UseAdmin)",
           "exclude": [ "src/ABC.Template.Infrastructure/MigrationsAll/DMDB-net10.0-admin/**" ]
         },
         {

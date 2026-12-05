@@ -9,11 +9,11 @@ $TMP_ROOT = Join-Path $env:TEMP "netcorepal-migrations-$(New-Guid)"
 # Database types
 $DATABASES = @("MySql", "SqlServer", "PostgreSQL", "Sqlite", "GaussDB", "DMDB")
 # Dotnet versions - check which SDKs are installed
-$ALL_FRAMEWORKS = @("net8.0", "net9.0", "net10.0")
+$ALL_FRAMEWORKS = @("net8.0", "net9.0", "net10.0", "net11.0")
 $INSTALLED_SDKS = dotnet --list-sdks | ForEach-Object { if ($_ -match '(\d+\.\d+\.\d+)') { $matches[1] } }
 $FRAMEWORKS = @()
 foreach ($fw in $ALL_FRAMEWORKS) {
-    $sdkVersion = if ($fw -eq "net8.0") { "8.0" } elseif ($fw -eq "net9.0") { "9.0" } else { "10.0" }
+    $sdkVersion = if ($fw -eq "net8.0") { "8.0" } elseif ($fw -eq "net9.0") { "9.0" } elseif ($fw -eq "net10.0") { "10.0" } else { "11.0" }
     $hasSdk = $INSTALLED_SDKS | Where-Object { $_.StartsWith($sdkVersion) }
     if ($hasSdk) {
         $FRAMEWORKS += $fw
@@ -23,7 +23,7 @@ foreach ($fw in $ALL_FRAMEWORKS) {
     }
 }
 if ($FRAMEWORKS.Count -eq 0) {
-    Write-Host "Error: No compatible SDKs found. Please install .NET 8.0, 9.0, or 10.0 SDK."
+    Write-Host "Error: No compatible SDKs found. Please install .NET 8.0, 9.0, 10.0, or 11.0 SDK."
     exit 1
 }
 
