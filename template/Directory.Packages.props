@@ -5,7 +5,7 @@
 
   <PropertyGroup>
     <!-- Third-party package versions -->
-    <NetCorePalVersion>3.4.0</NetCorePalVersion>
+    <NetCorePalVersion>4.0.0</NetCorePalVersion>
     <FastEndpointsVersion>7.1.1</FastEndpointsVersion>
     <TestcontainersVersion>4.9.0</TestcontainersVersion>
     <AspireVersion>13.1.0</AspireVersion>
@@ -71,6 +71,28 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
     <PackageVersion Include="DM.Microsoft.EntityFrameworkCore" Version="9.0.0.37033" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="10.0.10" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql.Json.Microsoft" Version="10.0.10" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.7" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageVersion Include="DotNetCore.EntityFrameworkCore.GaussDB" Version="10.0.0" />
+    <PackageVersion Include="DotNetCore.EntityFrameworkCore.KingbaseES" Version="10.0.0" />
+    <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="10.0.2" />
+<!--#elif (Framework == "net11.0")-->
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.0.0" />
+    <PackageVersion Include="AspNet.Security.OAuth.Feishu" Version="9.0.0" />
+    <PackageVersion Include="AspNet.Security.OAuth.Weixin" Version="9.0.0" />
+
+    <!-- Database providers - framework specific versions -->
+    <!-- NetCorePal 4.0.0 depends on EF Core 10; keep its providers aligned. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
+    <PackageVersion Include="DM.Microsoft.EntityFrameworkCore" Version="9.0.0.43760" />
     <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="10.0.10" />
     <PackageVersion Include="Microting.EntityFrameworkCore.MySql.Json.Microsoft" Version="10.0.10" />
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.7" />

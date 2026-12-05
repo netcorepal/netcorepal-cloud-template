@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [ 'net10.0', 'net8.0', 'net9.0' ]
+        framework: [ 'net11.0', 'net10.0', 'net8.0', 'net9.0' ]
         aspire: [ 'true', 'false' ]
         use-admin: [ 'true', 'false' ]
         scenario:
@@ -48,6 +48,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
         global-json-file: global.json
 
     - name: Install SSL Certificates
@@ -237,7 +238,7 @@ jobs:
             echo "✅ TestProject.slnx correctly not generated for net8.0"
           fi
         else
-          # For net9.0 and net10.0, expect .slnx file and no .sln file
+          # For net9.0 and later, expect .slnx file and no .sln file
           if [ -f "TestProject.slnx" ]; then
             echo "✅ Found TestProject.slnx for ${{ matrix.framework }}"
           else
@@ -285,7 +286,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [ 'net9.0', 'net10.0', 'net8.0' ]
+        framework: [ 'net11.0', 'net9.0', 'net10.0', 'net8.0' ]
         aspire: [ 'true', 'false' ]
         scenario:
           # Test key combinations with special project names
@@ -303,6 +304,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
         global-json-file: global.json
 
     - name: Install SSL Certificates
@@ -421,7 +423,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [ 'net10.0', 'net9.0' ]
+        framework: [ 'net11.0', 'net10.0', 'net9.0' ]
         include-copilot: [ 'true', 'false' ]
     name: CopilotInstructions-${{ matrix.framework }}-include-${{ matrix.include-copilot }}
 
@@ -434,6 +436,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
         global-json-file: global.json
 
     - name: Install template locally
