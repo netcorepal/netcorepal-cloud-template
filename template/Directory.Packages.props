@@ -86,19 +86,20 @@
     <PackageVersion Include="AspNet.Security.OAuth.Weixin" Version="9.0.0" />
 
     <!-- Database providers - framework specific versions -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+    <!-- NetCorePal 4.0.0 depends on EF Core 10; keep its providers aligned. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
     <PackageVersion Include="DM.Microsoft.EntityFrameworkCore" Version="9.0.0.43760" />
-    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="11.0.0" />
-    <PackageVersion Include="Microting.EntityFrameworkCore.MySql.Json.Microsoft" Version="11.0.0" />
-    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
-    <PackageVersion Include="DotNetCore.EntityFrameworkCore.GaussDB" Version="10.0.1" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql" Version="10.0.10" />
+    <PackageVersion Include="Microting.EntityFrameworkCore.MySql.Json.Microsoft" Version="10.0.10" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.7" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageVersion Include="DotNetCore.EntityFrameworkCore.GaussDB" Version="10.0.0" />
     <PackageVersion Include="DotNetCore.EntityFrameworkCore.KingbaseES" Version="10.0.0" />
-    <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="10.0.6" />
+    <PackageVersion Include="MongoDB.EntityFrameworkCore" Version="10.0.2" />
 <!--#endif-->
     <!-- ASP.NET Core and Microsoft packages - framework specific versions -->
     <PackageVersion Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.21.0" />
